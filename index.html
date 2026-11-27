@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;font:14px system-ui,sans-serif}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+<title>富士河口湖 旅のしおり</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Shippori+Mincho:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+/* LAYOUT: 縦1カラムの旅行ガイド。版画風の富士ヒーロー → 固定タブ → 番号付きタイムライン。
+   色は富士の藍(primary)・紅葉(maple)・カラマツ(larch)・苔(moss)・湖(lake)の5系統。 */
+:root{
+  --bg:#E8ECF1; --paper:#F6F8FA; --card:#FFFFFF; --ink:#141C2B; --ink2:#46505F; --mute:#5E6A7B; --line:#D2D9E2;
+  --primary:#20365A; --on-primary:#F4F7FB;
+  --maple:#B93A1A; --maple-bg:#FBE7E0; --larch:#85590F; --larch-bg:#F4E8CB;
+  --moss:#2B6A4B; --moss-bg:#DCEEE4; --lake:#2D5F8F; --lake-bg:#DDE9F5;
+  --shadow:0 1px 0 rgba(20,28,43,.04),0 10px 24px -14px rgba(20,28,43,.28);
+  --hero-bg:#1B2F52; --hero-ink:#F2F5FA; --hero-mute:#B7C4D9; --sun:#E5532B; --leaf:#E3A93B;
+  --fuji-a:#2F4D7E; --fuji-b:#425F93; --fuji-c:#14233E; --snow:#EEF2F8;
+  --f-display:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-body:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
+  --f-label:"Barlow Condensed","Zen Kaku Gothic New","Hiragino Sans",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0C131D; --paper:#111A27; --card:#172233; --ink:#E8EDF4; --ink2:#B9C3D1; --mute:#8E9BAD; --line:#27344A;
+    --primary:#9DBBE8; --on-primary:#0C1522;
+    --maple:#FF9072; --maple-bg:#3B2019; --larch:#E6B866; --larch-bg:#352A14;
+    --moss:#79D0A3; --moss-bg:#173225; --lake:#8CB6E6; --lake-bg:#1A2B43;
+    --shadow:0 10px 24px -14px rgba(0,0,0,.7);
+    --hero-bg:#0A101B; --hero-ink:#EEF2F8; --hero-mute:#95A4BC; --sun:#F0643A; --leaf:#E3A93B;
+    --fuji-a:#1E3558; --fuji-b:#2A4673; --fuji-c:#070C14; --snow:#DDE5F0;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0C131D; --paper:#111A27; --card:#172233; --ink:#E8EDF4; --ink2:#B9C3D1; --mute:#8E9BAD; --line:#27344A;
+  --primary:#9DBBE8; --on-primary:#0C1522;
+  --maple:#FF9072; --maple-bg:#3B2019; --larch:#E6B866; --larch-bg:#352A14;
+  --moss:#79D0A3; --moss-bg:#173225; --lake:#8CB6E6; --lake-bg:#1A2B43;
+  --shadow:0 10px 24px -14px rgba(0,0,0,.7);
+  --hero-bg:#0A101B; --hero-ink:#EEF2F8; --hero-mute:#95A4BC; --sun:#F0643A; --leaf:#E3A93B;
+  --fuji-a:#1E3558; --fuji-b:#2A4673; --fuji-c:#070C14; --snow:#DDE5F0;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--bg);max-width:100%;overflow-x:hidden;overscroll-behavior-x:none}
+body{max-width:100%;overflow-x:hidden;touch-action:manipulation}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.75 var(--f-body);letter-spacing:.01em;font-feature-settings:"palt" 1}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.35}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--maple);outline-offset:2px}
+.in{max-width:680px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.i{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.small{font-size:13.5px;color:var(--mute);line-height:1.65}
+.p{margin:8px 0}
+
+/* ---- Hero ---- */
+.hero{background:var(--hero-bg);color:var(--hero-ink)}
+.hero .in{padding-block:22px 14px}
+.eye{font:600 13px/1.4 var(--f-label);letter-spacing:.22em;text-transform:uppercase;color:var(--hero-mute)}
+.hero h1{font-size:clamp(28px,8vw,42px);font-weight:800;line-height:1.25;letter-spacing:.03em;margin:8px 0 10px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 16px;font:500 17px/1.6 var(--f-label);letter-spacing:.08em}
+.meta span+span{padding-left:16px;border-left:1px solid var(--hero-mute)}
+.pill{display:inline-flex;align-items:center;gap:9px;margin-top:12px;padding:9px 15px;border:1px solid rgba(255,255,255,.3);border-radius:999px;font-size:14px;font-weight:500;line-height:1.4}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sun);flex:none}
+.scene{display:block;width:100%;height:84px}
+.scene .sun{fill:var(--sun)} .scene .f1{fill:var(--fuji-b)} .scene .f2{fill:var(--fuji-a)} .scene .f3{fill:var(--fuji-c)}
+.scene .sn{fill:var(--snow)} .scene .lf{fill:var(--sun)} .scene .lg{fill:var(--leaf)}
+
+/* ---- Tabs（画面下に固定。親指で押せる位置） ---- */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);
+  box-shadow:0 -8px 24px -16px rgba(20,28,43,.35);padding-bottom:env(safe-area-inset-bottom,0px);
+  padding-left:max(0px,env(safe-area-inset-left,0px));padding-right:max(0px,env(safe-area-inset-right,0px))}
+.tabs{display:grid;grid-template-columns:repeat(6,1fr);max-width:680px;margin:0 auto}
+.tab{position:relative;min-width:0;min-height:58px;padding:8px 2px 7px;background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mute);-webkit-tap-highlight-color:transparent}
+.tab .en{display:none}
+.tab .jp{font-size:14px;font-weight:700;white-space:nowrap;line-height:1.4;letter-spacing:0}
+.tab[aria-selected="true"]{color:var(--ink);background:color-mix(in srgb,var(--maple) 9%,transparent)}
+.tab[aria-selected="true"]::before{content:"";position:absolute;left:14%;right:14%;top:0;height:3px;background:var(--maple);border-radius:0 0 3px 3px}
+.badge{position:absolute;top:6px;right:calc(50% - 34px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--maple);color:var(--bg);font:700 12px/18px var(--f-label);text-align:center}
+
+/* ---- Layout ---- */
+.main{padding-block:20px calc(96px + env(safe-area-inset-bottom,0px))}
+.panel[hidden]{display:none}
+.dayhead{display:flex;gap:16px;align-items:center;margin-bottom:20px}
+.dn{display:flex;align-items:flex-end;gap:8px;padding-right:16px;border-right:1px solid var(--line);align-self:stretch;color:var(--primary)}
+.dn .d{font:600 58px/.86 var(--f-label)}
+.dn .m{font:600 13px/1.25 var(--f-label);letter-spacing:.16em;color:var(--mute);padding-bottom:2px}
+.dayhead .eye{color:var(--maple);font-size:12.5px}
+.dayhead h2{font-size:20px;font-weight:800;margin-top:3px}
+.lead{font-size:14.5px;color:var(--ink2);margin-top:6px;line-height:1.7}
+
+/* ---- Highlights ---- */
+.hl{background:var(--primary);color:var(--on-primary);border-radius:6px;padding:16px 16px 6px;margin-bottom:26px}
+.hl .lbl{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font:700 15px/1.4 var(--f-label);letter-spacing:.2em}
+.hl .lbl small{font:500 13px var(--f-body);letter-spacing:.06em;opacity:.8}
+.hl ul{list-style:none;padding:0;margin-top:8px}
+.hl li{display:grid;grid-template-columns:58px 1fr;gap:12px;padding:12px 0;border-top:1px solid color-mix(in srgb,var(--on-primary) 24%,transparent)}
+.hl .w{font:600 22px/1.2 var(--f-label);letter-spacing:.04em}
+.hl b{display:block;font-size:16px;line-height:1.5}
+.hl span.d2{display:block;font-size:14px;opacity:.86;line-height:1.6}
+
+/* ---- Timeline ---- */
+.tl{list-style:none;padding:0}
+.stop{position:relative;padding:0 0 16px 46px}
+.stop::before{content:"";position:absolute;left:15px;top:46px;bottom:-14px;width:2px;background:var(--line)}
+.stop:last-child::before{display:none}
+.num{position:absolute;left:0;top:12px;z-index:1;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:var(--on-primary);font:700 17px/1 var(--f-label);box-shadow:0 0 0 4px var(--bg)}
+.stop.t-free .num,.stop.tbd .num{background:var(--bg);color:var(--mute);border:2px dashed var(--mute)}
+.stop.is-next .num,.stop.is-now .num{background:var(--maple);color:var(--bg);border:0}
+.stop.is-now .card,.stop.is-next .card{border-color:var(--maple)}
+.stop.is-next .tags::before,.stop.is-now .tags::before{font:700 12px/1 var(--f-label);letter-spacing:.14em;color:var(--maple);margin-right:2px}
+.stop.is-next .tags::before{content:"NEXT"}
+.stop.is-now .tags::before{content:"NOW"}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;box-shadow:var(--shadow);padding:14px 14px 4px}
+.sh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.tm{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 8px}
+.t1{font:600 32px/1.1 var(--f-label);letter-spacing:.02em}
+.t1 small{font:700 15px var(--f-body);margin-left:2px;color:var(--mute)}
+.tbd .t1{font:700 20px/1.4 var(--f-body)}
+.t2{font:500 18px/1.2 var(--f-label);color:var(--mute);letter-spacing:.04em}
+.tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-end}
+.tag{font:600 13px/1.2 var(--f-label);letter-spacing:.08em;padding:4px 9px;border-radius:3px;background:var(--line);color:var(--ink2)}
+.t-move .tag{background:var(--lake-bg);color:var(--lake)}
+.t-food .tag{background:var(--larch-bg);color:var(--larch)}
+.t-sight .tag{background:var(--moss-bg);color:var(--moss)}
+.t-stay .tag{background:var(--maple-bg);color:var(--maple)}
+.flag{font:700 12.5px/1.2 var(--f-body);padding:4px 8px;border-radius:3px;border:1px solid var(--maple);color:var(--maple)}
+.pre{font-size:13.5px;color:var(--mute);margin-top:8px}
+.card h3{font-size:19px;font-weight:800;margin-top:8px}
+.sub{font-size:14.5px;color:var(--ink2);margin-top:2px;line-height:1.65}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:0 16px;border-radius:999px;border:1.5px solid var(--primary);background:var(--primary);color:var(--on-primary);font:700 14.5px/1.2 var(--f-body);text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--primary)}
+.btn:active,.mini:active{transform:scale(.97)}
+.btn[aria-disabled="true"]{opacity:.5}
+
+/* ---- Accordion ---- */
+.accs{margin-top:10px;border-top:1px solid var(--line)}
+.acc{border-bottom:1px solid var(--line)}
+.acc:last-child{border-bottom:0}
+.acc-h{width:100%;display:flex;align-items:center;gap:10px;min-height:54px;padding:8px 0;background:none;border:0;text-align:left;cursor:pointer}
+.acc-h .k{flex:none;font:700 12.5px/1.2 var(--f-body);letter-spacing:.06em;padding:4px 8px;border-radius:3px;background:var(--line);color:var(--ink2)}
+.k-res .k{background:var(--lake-bg);color:var(--lake)}
+.k-note .k{background:var(--larch-bg);color:var(--larch)}
+.k-todo .k{background:var(--maple-bg);color:var(--maple)}
+.k-info .k{background:var(--moss-bg);color:var(--moss)}
+.acc-h .t{flex:1;min-width:0;font-size:15px;font-weight:700;line-height:1.5}
+.acc-h .hint{display:flex;align-items:center;gap:3px;flex:none;font-size:12px;color:var(--mute)}
+.acc-h .hint .i{transition:transform .25s}
+.acc.open .hint .i{transform:rotate(180deg)}
+.acc-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s ease}
+.acc.open .acc-b{grid-template-rows:1fr}
+.acc-i{overflow:hidden;min-height:0;visibility:hidden;transition:visibility .25s}
+.acc.open .acc-i{visibility:visible}
+.acc-p{padding:2px 0 14px;font-size:15px;line-height:1.75}
+ul.pl{padding-left:1.25em}
+ul.pl li{margin:5px 0}
+.kv{display:grid}
+.kv>div{display:grid;grid-template-columns:5em 1fr;gap:10px;padding:9px 0;border-top:1px dashed var(--line)}
+.kv>div:first-child{border-top:0}
+.kv dt{font-size:13px;font-weight:700;color:var(--mute);padding-top:2px}
+.kv dd{min-width:0;overflow-wrap:anywhere}
+.chips{display:inline-flex;flex-wrap:wrap;gap:6px;vertical-align:middle}
+.seat{font:600 18px/1.2 var(--f-label);padding:3px 10px;border:1px solid var(--line);border-radius:3px;background:var(--paper)}
+.rl{list-style:none;padding:0}
+.rl li{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:4px 0}
+
+/* ---- Caution / reservation ---- */
+.caution{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--maple);color:var(--maple);background:var(--maple-bg);border-radius:4px;padding:10px 12px;font-size:13.5px;line-height:1.65;margin:0 0 14px}
+.caution b{display:block;font:800 16px/1.4 var(--f-display);letter-spacing:.24em}
+.caution .i{margin-top:3px;width:1.4em;height:1.4em}
+.caution.slim{padding:8px 12px;font-size:13px}
+.resv{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.mask{flex:1 0 100%;font:600 26px/1.2 var(--f-label);letter-spacing:.16em}
+.resv .mini{flex:1 1 auto;justify-content:center;white-space:nowrap;padding:0 12px}
+.kv>div.full{grid-template-columns:1fr;gap:4px}
+.mini{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font:700 13px/1 var(--f-body);cursor:pointer}
+.resv-edit{display:flex;gap:8px;flex:1 0 100%;margin-top:4px}
+.resv-edit[hidden]{display:none}
+.inp,.ta{width:100%;min-width:0;font:16px/1.55 var(--f-body);color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:6px;padding:11px 12px;min-height:48px}
+.ta{resize:vertical;min-height:84px}
+.inp::placeholder,.ta::placeholder{color:var(--mute)}
+
+/* ---- Route ---- */
+.ticket{background:var(--card);border:1px solid var(--line);border-radius:6px;box-shadow:var(--shadow);margin-bottom:16px}
+.tk-top{padding:14px 14px 16px}
+.tk-lab{display:flex;justify-content:space-between;gap:8px;font:600 13px/1.4 var(--f-label);letter-spacing:.12em;color:var(--maple)}
+.ticket h3{font-size:20px;font-weight:800;margin-top:4px}
+.tk-route{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end;margin-top:14px}
+.tk-st .tt{display:block;font:600 36px/1 var(--f-label);letter-spacing:.02em}
+.tk-st b{display:block;font:700 15.5px/1.4 var(--f-body);margin-top:4px;overflow-wrap:anywhere}
+.tk-st.r{text-align:right}
+.tk-mid{font:600 13px/1.3 var(--f-label);letter-spacing:.08em;color:var(--mute);text-align:center;padding-bottom:22px;border-bottom:2px solid var(--line);margin-bottom:0;white-space:nowrap}
+.tk-cut{border-top:2px dashed var(--line)}
+.tk-bot{padding:6px 14px 12px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:30px 0 12px}
+.sec-h h2{font-size:21px;font-weight:800}
+.ttb{list-style:none;padding:0;background:var(--card);border:1px solid var(--line);border-radius:6px}
+.ttb li{display:grid;grid-template-columns:62px 1fr;gap:12px;padding:10px 14px;border-top:1px solid var(--line);align-items:baseline}
+.ttb li:first-child{border-top:0}
+.ttb .w{font:600 24px/1.2 var(--f-label)}
+.ttb b{font-size:15px}
+.ttb span{display:block;font-size:13px;color:var(--mute);line-height:1.5}
+
+/* ---- Spots / forms ---- */
+.spot{padding-bottom:4px;margin-bottom:16px}
+.eye2{font:600 13px/1.4 var(--f-label);letter-spacing:.12em;color:var(--maple)}
+.field{display:grid;gap:6px;margin-bottom:12px}
+.field label{font-size:13px;font-weight:700;color:var(--ink2)}
+.inn{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 14px 6px;box-shadow:var(--shadow);margin-bottom:16px}
+
+/* ---- Pack ---- */
+.prog{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--moss);transition:width .3s}
+.pg{margin-bottom:8px}
+.pg .sec-h{margin-bottom:8px}
+.chk{position:relative;display:flex;align-items:center;gap:12px;min-height:54px;padding:6px 0;border-top:1px solid var(--line);cursor:pointer}
+.chk input{position:absolute;opacity:0;width:1px;height:1px}
+.box{display:grid;place-items:center;width:26px;height:26px;border:2px solid var(--mute);border-radius:6px;flex:none;color:transparent}
+.chk input:checked+.box{background:var(--moss);border-color:var(--moss);color:var(--bg)}
+.chk input:focus-visible+.box{outline:3px solid var(--maple);outline-offset:2px}
+.chk .tx{flex:1;min-width:0;line-height:1.55}
+.chk input:checked~.tx{color:var(--mute);text-decoration:line-through}
+.x{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;color:var(--mute);cursor:pointer;flex:none}
+.addrow{display:flex;gap:8px;margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line)}
+.note{background:var(--larch-bg);color:var(--ink);border-radius:6px;padding:12px 14px;font-size:14.5px;margin-bottom:12px}
+.note b{color:var(--larch)}
+
+/* ---- To check ---- */
+.td{background:var(--card);border:1px solid var(--line);border-radius:6px;box-shadow:var(--shadow);padding:14px;margin-bottom:12px}
+.tdh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.td h3{font:700 17px/1.5 var(--f-body)}
+.chip{display:inline-block;flex:none;font:700 12.5px/1.2 var(--f-body);padding:4px 8px;border-radius:3px;white-space:nowrap}
+.chip.open{background:var(--maple-bg);color:var(--maple)}
+.chip.wip{background:var(--larch-bg);color:var(--larch)}
+.chip.done{background:var(--moss-bg);color:var(--moss)}
+.td[data-s="done"] h3{color:var(--mute)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);margin:12px 0 10px;border:1.5px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{min-height:46px;border:0;border-left:1px solid var(--line);background:var(--paper);color:var(--ink2);font:700 14px/1.2 var(--f-body);cursor:pointer}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed="true"]{background:var(--primary);color:var(--on-primary)}
+.td .small{margin-top:4px}
+.todolist{list-style:none;padding:0}
+.todolist li{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 0}
+.foot{padding-block:0 calc(100px + env(safe-area-inset-bottom,0px));font-size:12.5px;color:var(--mute);line-height:1.7}
+@media (max-width:380px){
+  .dn .d{font-size:56px}.t1{font-size:29px}.tk-st .tt{font-size:31px}.hl li{grid-template-columns:50px 1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+<symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="19" r="2"/><path d="M6 7v6a4 4 0 0 0 4 4h6"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5M12 18v.01"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></symbol>
+</defs></svg>
+
+<header class="hero">
+  <div class="in">
+    <p class="eye">Kawaguchiko · Fujiyoshida</p>
+    <h1>富士河口湖<br>秋の一泊二日</h1>
+    <p class="meta"><span>2026.11.28 SAT – 11.29 SUN</span><span>大人5名（男2・女3）</span></p>
+    <p class="pill" id="status">読み込み中</p>
+  </div>
+  <svg class="scene" viewBox="0 0 600 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+    <circle class="sun" cx="456" cy="76" r="24"/>
+    <path class="f2" d="M0 170V126C40 116 86 124 138 134L214 150V170Z"/>
+    <path class="f1" d="M-20 170L110 128C160 108 200 70 228 46C236 40 244 36 252 36C260 36 268 40 276 46C304 70 344 108 394 128L530 170Z"/>
+    <path class="sn" d="M228 46C236 40 244 36 252 36C260 36 268 40 276 46L268 53L260 47L252 60L244 48L236 56Z"/>
+    <path class="f2" d="M300 170V142C340 124 382 130 424 120C474 108 524 126 600 116V170Z"/>
+    <path class="f3" d="M0 170V150C80 140 140 156 230 152C330 147 400 158 480 150C530 145 570 150 600 146V170Z"/>
+    <circle class="lf" cx="34" cy="149" r="3.4"/><circle class="lg" cx="58" cy="147" r="3"/><circle class="lf" cx="96" cy="149.5" r="3.6"/>
+    <circle class="lg" cx="132" cy="152" r="3"/><circle class="lf" cx="168" cy="154" r="3.4"/><circle class="lg" cx="300" cy="152" r="3"/>
+    <circle class="lf" cx="338" cy="154" r="3.6"/><circle class="lg" cx="428" cy="156" r="3"/><circle class="lf" cx="466" cy="152" r="3.4"/>
+    <circle class="lg" cx="520" cy="148" r="3"/><circle class="lf" cx="556" cy="147" r="3.6"/>
+  </svg>
+</header>
+
+<nav class="nav" aria-label="しおりの切り替え（画面下）">
+  <div class="tabs" role="tablist" id="tabs"></div>
+</nav>
+
+<main class="in main">
+  <section class="panel" data-panel="day1" id="p-day1" role="tabpanel" hidden></section>
+  <section class="panel" data-panel="day2" id="p-day2" role="tabpanel" hidden></section>
+  <section class="panel" data-panel="route" id="p-route" role="tabpanel" hidden></section>
+  <section class="panel" data-panel="spots" id="p-spots" role="tabpanel" hidden></section>
+  <section class="panel" data-panel="pack" id="p-pack" role="tabpanel" hidden></section>
+  <section class="panel" data-panel="check" id="p-check" role="tabpanel" hidden></section>
+</main>
+
+<footer class="in foot">
+  最終更新 2026.11.27　チェック・メモ・入力した予約番号は、この端末のブラウザにだけ保存されます。内容を書き換えるときは、ページ内の「メモ」欄か、スクリプト冒頭の「編集ポイント」を直します。
+</footer>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var ic=function(n){return '<svg class="i" aria-hidden="true" focusable="false"><use href="#i-'+n+'"/></svg>'};
+var gmap=function(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)};
+var groute=function(o,d,m){return 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(o)+'&destination='+encodeURIComponent(d)+'&travelmode='+m};
+var gsearch=function(q){return 'https://www.google.com/search?q='+encodeURIComponent(q)};
+
+/* ---------- 保存（この端末のブラウザだけ） ---------- */
+var KEY='fuji-shiori-2026-11-v1';
+var S={chk:{},todo:{},bind:{},resv:{},xt:[],xi:{}};
+try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);for(var k in o)S[k]=o[k]}}catch(e){}
+var tmr;function save(){clearTimeout(tmr);tmr=setTimeout(function(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},200)}
+
+/* ---------- 部品 ---------- */
+var kv=function(rows){return '<dl class="kv">'+rows.map(function(r){return '<div'+(r[0]==='予約番号'?' class="full"':'')+'><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>'}).join('')+'</dl>'};
+var seats=function(a){return '<span class="chips">'+a.map(function(s){return '<span class="seat">'+s+'</span>'}).join('')+'</span>'};
+var ul=function(a){return '<ul class="pl">'+a.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'};
+var caution=function(slim){return '<div class="caution'+(slim?' slim':'')+'" role="note">'+ic('warn')+'<div><b>取り扱い注意</b>'+(slim?'予約番号は個人情報のため、マスク表示にしています。':'予約番号は個人情報として扱い、この画面ではマスク表示にしています。実際の番号は「番号を控える」から、自分の端末にだけ保存できます（ページ本体には含まれません）。画面の撮影やリンクの共有にご注意ください。')+'</div></div>'};
+var RESV={fuji:'•••26',bus:'••••••••86'},REV={};
+var maskLast=function(v){v=String(v);return v.length<=2?v.replace(/./g,'•'):new Array(v.length-1).join('•')+v.slice(-2)};
+var resvHTML=function(key){return '<div class="resv" data-resv="'+key+'"><span class="mask" aria-label="予約番号（一部マスク）"></span>'+
+ '<button class="mini" type="button" data-act="resv-eye" hidden>'+ic('eye')+'<span>表示</span></button>'+
+ '<button class="mini" type="button" data-act="resv-copy" hidden>'+ic('copy')+'<span>コピー</span></button>'+
+ '<button class="mini" type="button" data-act="resv-edit">'+ic('key')+'<span>番号を控える</span></button>'+
+ '<div class="resv-edit" hidden><input class="inp" inputmode="numeric" autocomplete="off" placeholder="予約番号（この端末にだけ保存）" aria-label="予約番号を入力"><button class="btn" type="button" data-act="resv-save">保存</button></div></div>'};
+var KL={res:'予約',note:'注意',todo:'要確認',info:'周辺',memo:'メモ'};
+var acc=function(id,k,title,body){return '<div class="acc k-'+k+'" id="'+id+'"><button class="acc-h" type="button" aria-expanded="false" aria-controls="'+id+'-b"><span class="k">'+KL[k]+'</span><span class="t">'+title+'</span><span class="hint"><span class="ht">タップで開く</span>'+ic('chev')+'</span></button><div class="acc-b" id="'+id+'-b" role="region"><div class="acc-i"><div class="acc-p">'+body+'</div></div></div></div>'};
+function btn(b,k){var href='#',cls='btn'+(k?' ghost':''),ico='pin',at='';
+ if(b.t==='map')href=gmap(b.q);else if(b.t==='route'){href=groute(b.o,b.d,b.m||'transit');ico='route'}else if(b.t==='search'){href=gsearch(b.q);ico='search'}else if(b.t==='dyn'){at=' data-dyn="'+b.key+'" aria-disabled="true"'}
+ return '<a class="'+cls+'" href="'+esc(href)+'" target="_blank" rel="noopener"'+at+'>'+ic(ico)+'<span>'+esc(b.l)+'</span></a>'}
+
+/* =====================================================================
+   編集ポイント（ここから下のデータを書き換えると、しおり全体に反映されます）
+   ===================================================================== */
+
+/* 要確認リスト。決まったらページ上の「要確認」タブで状態を切り替えます */
+var TODOS=[
+ {id:'inn',title:'宿の電話番号と予約内容',why:'宿はプライベートリゾートパインツリー（ログコテージB・露天風呂付き客室）に決まりました。電話番号は、じゃらんの掲載ページで「番号を表示」を押すと分かります。料金と予約番号も控えます。',where:'1日目 No.10 ／ スポット・宿メモ',ph:'電話番号・料金・予約内容',def:'wip'},
+ {id:'walk',title:'16:31〜16:40の移動方法',why:'富士急ハイランド駅に着いてから、綿半スーパーセンターまでの行き方が未確定です。',where:'1日目 No.7・8',ph:'徒歩、タクシー、送迎など'},
+ {id:'shuttle',title:'送迎の合流場所と呼び出し方',why:'宿の案内では、富士急ハイランド駅で降りて買い物をして、終わったら電話すると迎えに来てもらえます（条件あり）。案内のスーパーは「イッツモア」（国道を渡った先）なので、予定の綿半スーパーセンターから迎えてもらえるかを電話で確認します。',where:'1日目 No.9',ph:'合流場所・電話した時刻・車の特徴など',def:'wip'},
+ {id:'bbq',def:'wip',title:'BBQの手配内容',why:'宿のBBQは有料と掲載されています。料金、機材・炭・片付けが含まれるか、食材の持ち込みでよいか、事前の申し込みが必要かを確認します。',where:'1日目 No.8・11',ph:'宿で用意されるもの／買い足すもの'},
+ {id:'fire',def:'wip',title:'花火のルール',why:'敷地内の中央に、花火が楽しめる東屋があると掲載されています。11月にできるか、時間帯と禁止事項を確認します（クチコミにあるのは夏の話です）。',where:'1日目 No.12',ph:'可否・時間帯・場所'},
+ {id:'onsen',def:'done',title:'宿のお風呂のルール',why:'ログコテージBは専用の露天風呂と内風呂付きで、24時間入浴できると掲載されています（天然温泉ではありません）。5名での入り方は、みんなで決めます。',where:'1日目 No.12',ph:'時間・料金・貸切の有無'},
+ {id:'luggage2',title:'2日目の荷物預け',why:'宿のチェックアウトは標準で10:00までです。そこから18:18発のバスまで、荷物を宿で預かってもらえるか、駅のロッカーを使うかを決めます。',where:'2日目',ph:'宿で預かり、コインロッカーなど'},
+ {id:'fujiq',title:'富士急ハイランドの開園時間とチケット（11/29）',why:'営業時間は日によって変わります。11/29の開園・閉園時刻と、ワンデイパスかアフタヌーンパスかを決めます。',where:'2日目 No.2',ph:'開園・閉園時刻、買うパスの種類'},
+{id:'day2',title:'2日目に乗りたいアトラクション',why:'身長制限や別料金のものがあるため、優先順位と回る順番を決めます。',where:'2日目 No.2',ph:'乗りたい順・別料金のもの'},
+{id:'move2',def:'done',title:'2日目の宿から富士急ハイランドへの移動',why:'掲載情報では、宿から富士急ハイランドまで徒歩約7分です。出発時刻だけ決めます。',where:'2日目 No.1・2',ph:'移動手段・出発時刻'},
+ {id:'lunch',title:'ほうとう不動の予約・待ち時間',why:'掲載情報では110席・11:00開店ですが、予約の可否は載っていません。5名で入れるか、電話で確認すると安心です。',where:'1日目 No.3',ph:'予約の可否・待ち時間'},
+ {id:'pass',title:'周遊バス（レッドライン）の乗車券',why:'往復で使える乗車券があるか、現金やICカードで乗れるかを確認します。',where:'1日目 No.4・6',ph:'料金・支払い方法'},
+ {id:'locker',title:'河口湖駅での荷物の扱い',why:'11:46着から美術館までの荷物を、ロッカーに預けるか持ち歩くかを決めます。',where:'1日目 No.3',ph:'ロッカーの場所・サイズ'}
+];
+var todoRefs=function(ids){return '<ul class="todolist">'+ids.map(function(id){var t=TODOS.filter(function(x){return x.id===id})[0];return '<li data-ref="'+id+'"><span class="chip open">未確認</span><span>'+esc(t.title)+'</span></li>'}).join('')+'</ul><p class="small"><a href="#check" data-goto="check">「要確認」タブで状態とメモを更新する</a></p>'};
+
+/* 1日目のタイムライン */
+var S1=[
+{id:'d1-1',time:'09:30',arr:'10:35',tag:'特急',type:'move',title:'新宿 → 大月',sub:'JR特急「かいじ11号」　6号車',
+ btns:[{t:'map',q:'新宿駅',l:'新宿駅'},{t:'route',o:'新宿駅',d:'大月駅',l:'経路'}],
+ acc:[
+  {k:'res',t:'座席・乗車情報',b:kv([['列車','JR特急「かいじ11号」'],['時刻','新宿 09:30発 → 大月 10:35着（65分）'],['座席','6号車 '+seats(['15B','15C','15D','16C','16D'])],['人数','5名（15列に3名、16列に2名）']])},
+  {k:'note',t:'集合時間の目安',b:ul(['新宿駅には 09:10 頃に集合すると、乗り場の確認や飲み物の購入に余裕ができます（目安）。','大月での乗り換えは14分です。降りたら、そろって次のホームへ向かいます。'])}
+ ]},
+{id:'d1-2',from:'10:35',time:'10:49',arr:'11:46',pre:'大月 10:35着 ・ 乗り換え14分',tag:'特急',type:'move',title:'大月 → 河口湖',sub:'富士山麓電気鉄道「富士山ビュー特急11号」　2号車',
+ btns:[{t:'map',q:'大月駅',l:'大月駅'},{t:'map',q:'河口湖駅',l:'河口湖駅'}],
+ acc:[
+  {k:'res',t:'予約番号・座席',b:caution(1)+kv([['列車','富士山ビュー特急11号'],['時刻','大月 10:49発 → 河口湖 11:46着（57分）'],['座席','2号車 '+seats(['3A','3B','4A','4B','5B'])],['人数','5名（3列・4列に各2名、5列に1名）'],['予約番号',resvHTML('fuji')]])},
+  {k:'note',t:'乗り換えの注意',b:ul(['大月に着いたら、案内表示で富士山麓電気鉄道の乗り場を確認します。','5B の1名だけ席が離れます。降りるときの集合場所を決めておくと安心です。'])}
+ ]},
+{id:'d1-3',time:'11:55',arr:'12:55',tag:'ランチ',type:'food',title:'ほうとうランチ',sub:'ほうとう不動 河口湖駅前店',
+ btns:[{t:'map',q:'ほうとう不動 河口湖駅前店',l:'マップで開く'},{t:'route',o:'河口湖駅',d:'ほうとう不動 河口湖駅前店',m:'walking',l:'駅から徒歩1分'},{t:'search',q:'ほうとう不動 河口湖駅前店 メニュー',l:'メニューを調べる'}],
+ acc:[
+  {k:'info',t:'グルメ・お店メモ',b:ul(['河口湖駅から徒歩約1分。駅を背にして左向かいにあります（駐車場はありません）。','営業時間は 11:00〜19:00、不定休です。席数は110席と掲載されています。','名物は大きな鉄鍋で出てくる「ほうとう」。あんみつやおしるこもあります。','煮込み料理なので、提供まで少し時間がかかります。12:55に店を出れば、13:15のバスに余裕があります。'])+'<p class="small">出典：<a href="https://tabiiro.jp/gourmet/s/309269-minamitsuru-houtou-fudou_kawaguchikoekimae/" target="_blank" rel="noopener">たびいろ</a>の掲載情報。予約の可否と最新の営業日は、お店に確認してください。</p>'}
+ ],todos:['lunch','locker']},
+{id:'d1-4',time:'13:15',arr:'13:34',tag:'周遊バス',type:'move',title:'河口湖駅 → 音楽と森の美術館',sub:'周遊バス「レッドライン」（19分）',
+ btns:[{t:'map',q:'河口湖駅 周遊バス 乗り場',l:'乗り場を探す'},{t:'route',o:'河口湖駅',d:'河口湖 音楽と森の美術館',l:'経路'}],
+ acc:[
+  {k:'note',t:'乗り場・注意点',b:ul(['13:05頃までに乗り場へ向かうと安心です（目安）。','乗車券の種類は「要確認」に入れてあります。','帰りは15:49発です。乗り遅れると次の便まで待つため、15:40までに停留所へ向かいます。'])}
+ ],todos:['pass']},
+{id:'d1-5',time:'13:34',arr:'15:49',tag:'観光',type:'sight',title:'音楽と森の美術館',sub:'約2時間の観光',
+ btns:[{t:'map',q:'河口湖 音楽と森の美術館',l:'マップで開く'},{t:'search',q:'河口湖 音楽と森の美術館 営業時間 入館料',l:'営業時間を調べる'}],
+ acc:[
+  {k:'info',t:'見どころ・営業時間',b:ul(['自動演奏楽器の美術館です。大型のオーケストリオンや、ベルギー製の自動オルガン（約800本のパイプ）などを展示しています。','自動演奏楽器のコンサートが開かれます。開演時刻は公式で確認し、15:49のバスから逆算して入る回を決めます。','営業時間は 10:00〜17:00、最終入館は16:00と掲載されています。13:34に着けば余裕があります。'])+'<p class="small">出典：<a href="https://www.yamanashi-kankou.jp/kyoiku/taiken/t_1129.html" target="_blank" rel="noopener">やまなし観光ネット</a>（2022年9月時点の情報）。団体料金は大人1,500円と掲載されていますが、個人料金は載っていません。入館料と最新の時間は公式で確認してください。</p>'},
+  {k:'note',t:'入館前の確認',b:ul(['営業時間・最終入館・入館料は、公式情報で確認します。','入館前に、15:49発のバスの時刻をスマホにメモしておきます。'])}
+ ]},
+{id:'d1-6',time:'15:49',arr:'16:08頃',tag:'周遊バス',type:'move',title:'美術館前 → 河口湖駅',sub:'周遊バス「レッドライン」',
+ btns:[{t:'map',q:'音楽と森の美術館 バス停',l:'バス停'},{t:'route',o:'河口湖 音楽と森の美術館',d:'河口湖駅',l:'経路'}],
+ acc:[
+  {k:'note',t:'河口湖駅での待ち時間',b:ul(['16:08頃に着いて、16:28の普通列車まで約20分あります。','トイレと飲み物は、この時間に済ませます。','道路が混んで遅れた場合は、次の列車の時刻を乗換案内アプリで確認します。'])}
+ ]},
+{id:'d1-7',time:'16:28',arr:'16:31',tag:'普通列車',type:'move',title:'河口湖 → 富士急ハイランド',sub:'富士山麓電気鉄道（3分）',
+ btns:[{t:'map',q:'富士急ハイランド駅',l:'富士急ハイランド駅'}],
+ acc:[
+  {k:'note',t:'乗車のコツ',b:ul(['乗車時間は3分です。ICカードか切符を、5名分すぐ出せるようにしておきます。','駅に着いたら、16:40の買い物までの移動方法を確認します。'])}
+ ],todos:['walk']},
+{id:'d1-8',time:'16:40',arr:'17:30',tag:'買い出し',type:'shop',title:'BBQの買い出し',sub:'綿半スーパーセンター 富士河口湖店',
+ btns:[{t:'map',q:'綿半スーパーセンター 富士河口湖店',l:'マップで開く'},{t:'route',o:'富士急ハイランド駅',d:'綿半スーパーセンター 富士河口湖店',m:'walking',l:'駅から徒歩'}],
+ acc:[
+  {k:'info',t:'買い物リスト案',b:ul(['肉・野菜・きのこ・焼きそばなどのBBQ食材','飲み物・氷','紙皿・紙コップ・割り箸・ウェットティッシュ・ゴミ袋','2日目の朝食用のパンや飲み物、夜のお菓子'])+'<p class="small">炭・網・着火剤などの機材は、宿が用意するかを確認してから決めます。</p>'},
+  {k:'note',t:'時間と防寒',b:ul(['営業時間は 9:30〜20:00、駐車場ありと掲載されています（トクバイの掲載情報）。16:40〜17:30の買い物は営業時間内です。','宿の案内には、近くのスーパーとして「イッツモア」（駅から国道を渡った先）が出ています。迎えに来てもらう場所に近いほうを選びます。','11月末の日没は16:30頃が目安です。買い出しの頃には、もう暗くなっています。','レジが混むと時間が延びます。17:15にはレジへ向かいます。','レシートを撮影しておくと、あとで5名で割り勘しやすくなります。'])}
+ ],todos:['walk','bbq']},
+{id:'d1-9',time:'17:40',sfx:'頃',tag:'送迎',type:'move',title:'宿の送迎と合流',sub:'宿の送迎（条件あり）。買い物のあとに電話して迎えに来てもらう',
+ btns:[{t:'map',q:'富士急ハイランド駅',l:'駅を開く'},{t:'map',q:'綿半スーパーセンター 富士河口湖店',l:'スーパー前を開く'},{t:'map',q:'イッツモア 富士吉田 スーパー',l:'イッツモアを探す'}],
+ acc:[
+  {k:'note',t:'合流のコツ',b:ul(['宿の案内：買い物が終わったら宿に電話すると、迎えに来てもらえます（条件あり）。電話番号は「スポット・宿メモ」に控えます。','宿が案内するスーパーは「イッツモア」（国道を渡った先）です。予定の綿半スーパーセンターから迎えてもらえるかを、先に聞きます。','合流場所が決まったら、「要確認」のメモに書いておきます。','買い物の荷物が増えるので、乗れる人数と荷物の量を宿に伝えます。','待ち時間が長くなるときは、屋内で待てる場所を探します。'])}
+ ],todos:['shuttle']},
+{id:'d1-10',time:'18:00',tag:'宿',type:'stay',title:'プライベートリゾートパインツリー',sub:'ログコテージB（露天風呂付き客室）にチェックイン',
+ btns:[{t:'map',q:'プライベートリゾートパインツリー 山梨県富士吉田市松山1229',l:'マップで開く'},{t:'route',o:'富士急ハイランド駅',d:'プライベートリゾートパインツリー 山梨県富士吉田市松山1229',m:'driving',l:'駅から経路'},{t:'search',q:'プライベートリゾートパインツリー 河口湖 電話番号',l:'電話番号を調べる'}],
+ acc:[
+  {k:'info',t:'宿の基本情報',b:kv([['宿','プライベートリゾートパインツリー（貸別荘）'],['お部屋','ログコテージB（露天風呂付き客室）'],['住所','山梨県富士吉田市松山1229'],['チェックイン','標準は15:00から（プランで違う場合あり）'],['チェックアウト','標準は10:00まで'],['電話','「スポット・宿メモ」に控えられます。じゃらんの掲載ページで「番号を表示」を押すと見られます'],['お風呂','専用の露天風呂と内風呂。24時間入浴OK（天然温泉ではありません）'],['設備','バス・トイレ・シャワー・冷暖房。調理用具と食器あり。無線LANは無料'],['支払い','JCB・VISA・マスター・AMEX・DCが使えます'],['駐車場','25台まで無料（車の人向け）']])+'<p class="small">出典：じゃらんnetの掲載情報（宿番号305656）。ログコテージBの広さ・定員・料金は、予約内容を確認して追記してください。</p>'},
+  {k:'note',t:'アメニティ',b:ul(['あり：バスタオル・ハンドタオル・シャンプー・リンス・ボディソープ・ドライヤー・歯ブラシ・歯磨き粉・くし・綿棒・温水洗浄トイレ','なし：浴衣・パジャマ・バスローブ・羽毛布団・髭剃り・石けん・シャワーキャップ'])},
+  {k:'note',t:'到着前に伝えること',b:ul(['5名全員の到着が18:00になるかを、宿に連絡します。','18:30のBBQに間に合うよう、チェックインは手早く済ませます。','BBQは有料と掲載されています。事前に申し込みが必要かを確認します。'])}
+ ],todos:['inn']},
+{id:'d1-11',time:'18:30',tag:'夕食',type:'food',title:'BBQ',sub:'宿のBBQ施設（有料）',
+ acc:[
+  {k:'info',t:'BBQのメモ',b:ul(['宿の施設内容に「バーベキュー（有料）」と掲載されています。料金と、機材・炭・片付けが含まれるかを、宿に確認します。','食材とお酒は持ち込みです。貸別荘には調理用具と食器があります。','クチコミには、BBQを楽しんだ記載があります。'])},
+  {k:'note',t:'BBQ当日の注意',b:ul(['夜は気温が一気に下がります。ダウン・手袋・カイロがあると安心です。','火の始末とゴミの分別は、宿のルールに従います。','片付けの終了時刻を先に聞くと、お風呂や花火の時間を決めやすくなります。'])}
+ ],todos:['bbq']},
+{id:'d1-12',time:'21:00',sfx:'〜',tag:'自由',type:'free',title:'専用の露天風呂か、花火',sub:'お風呂は24時間OK。花火は宿に確認してから決める',
+ acc:[
+  {k:'info',t:'決め方のメモ',b:ul(['ログコテージBは専用の露天風呂と内風呂付きで、24時間入浴できます（掲載情報）。ほかの宿泊客と時間が重なりません。','敷地内の中央に、花火が楽しめる東屋があります。クチコミにあるのは夏の話なので、11月にできるかを宿に確認します。','音や煙の出る花火が禁止の場合もあります。買う前に聞きます。','5名で両方楽しむなら、先に花火、あとで冷えた体をお風呂で温める順番もよさそうです。'])}
+ ],todos:['fire','onsen']}
+];
+
+/* 2日目のタイムライン */
+var S2=[
+{id:'d2-1',time:'10:00',sfx:'まで',tbd:1,tag:'宿',type:'stay',title:'チェックアウト',sub:'標準は10:00まで（宿の案内を確認）',
+ acc:[{k:'note',t:'出発前のチェック',b:ul(['忘れ物（充電器・防寒具・買ったお土産）を部屋で確認します。','チェックアウトは標準で10:00までです。プランによって違う場合があるので、宿の案内を確認します。','チェックアウト後の荷物の置き場所を決めます。','宿から富士急ハイランドまでは、徒歩約7分と掲載されています。','持ち物リストは「持ち物・お土産」タブにあります。'])}],todos:['inn','luggage2','move2']},
+{id:'d2-2',time:'日中',tbd:1,tag:'遊ぶ',type:'sight',title:'富士急ハイランドで遊ぶ',sub:'2日目のメイン。夕方のバスまで園内で過ごす',
+ btns:[{t:'map',q:'富士急ハイランド',l:'マップで開く'},{t:'search',q:'富士急ハイランド 営業カレンダー 2026年11月',l:'開園時間を調べる'},{t:'search',q:'富士急ハイランド フリーパス 料金',l:'チケットを調べる'}],
+ acc:[
+  {k:'info',t:'営業時間・チケット',b:ul(['営業時間は日によって異なり、目安は 9:00〜17:00（日によって19:00まで）です。不定休のため、11/29の開園・閉園時刻は公式カレンダーで確認します。','入園は無料で、アトラクションごとの料金か、乗り放題の「フリーパス」を使います。','ワンデイパスは大人（18〜64歳）6,000〜7,900円、アフタヌーンパス（13:00から利用）は4,100〜6,000円です。料金は日によって変わります。','5名でワンデイパスなら、目安は約3.0万〜3.95万円です。'])+'<p class="small">ワンデイパスでも、戦慄迷宮・FUJIYAMAウォーク・FUJIYAMAスライダー・忍術カーニバル・特別イベントなどは別料金です。金額は2026年4月〜10月時点の掲載情報なので、購入前に公式サイトで確認してください。出典は「スポット・宿メモ」タブの最下部にあります。</p>'},
+  {k:'note',t:'遊び方のコツ',b:ul(['人気アトラクションは待ち時間が長くなります。開園に合わせて入ると、午前のうちに乗りたいものを回りやすくなります。','身長制限のあるアトラクションが多いので、乗りたいものの条件を前日までに確認します。','再入場には、当日入園口での顔認証が必要です。いったん出て食事や買い物に行くときは、先に手続きを確認します。','屋外で待つ時間が長いため、防寒具と手袋が役に立ちます。'])}
+ ],todos:['fujiq','day2','luggage2']},
+{id:'d2-3',time:'17:00',sfx:'頃',tag:'買い物',type:'shop',title:'お土産と軽食',sub:'閉園時刻の目安に合わせた時間',
+ btns:[{t:'map',q:'富士急ハイランド駅 お土産',l:'周辺のお土産を探す'}],
+ acc:[{k:'note',t:'時間の使い方',b:ul(['閉園が17:00頃の日は、17:00〜17:50にお土産を買う時間をとれます。19:00まで営業の日は、遊ぶ時間を延ばし、17:30までに退園します。','お土産のリストは「持ち物・お土産」タブにあります。','荷物が増えるので、バスに乗せやすい量にまとめます。'])}]},
+{id:'d2-4',time:'17:50',sfx:'頃',tag:'集合',type:'move',title:'バス乗り場に集合',sub:'「富士急ハイランドバス停」',
+ btns:[{t:'map',q:'富士急ハイランドバス停',l:'バス停を開く'}],
+ acc:[{k:'note',t:'乗車前の注意',b:ul(['発車の約30分前に集合する想定です（目安）。','高速バスの停留所名は「富士急ハイランドバス停」と案内されています。位置は前日までに地図で確認します。','乗車時に予約番号や予約画面が必要になる場合に備え、すぐ出せるようにします。','預けていた荷物は、この時刻までに受け取ります。'])}],todos:['luggage2']},
+{id:'d2-5',time:'18:18',arr:'20:05',tag:'高速バス',type:'move',title:'富士急ハイランド → 東京駅',sub:'富士急バス 高速バス ≪34便≫増便　4列シート',
+ btns:[{t:'map',q:'東京駅 日本橋口',l:'東京駅 日本橋口'}],
+ acc:[
+  {k:'res',t:'予約番号・料金',b:caution(1)+kv([['路線','富士急バス 高速バス ≪34便≫増便'],['時刻','富士急ハイランド 18:18発 → 東京駅 日本橋口 20:05着（1時間47分）'],['座席','4列シート'],['料金','2,300円 × 5名 ＝ 11,500円'],['予約番号',resvHTML('bus')]])},
+  {k:'note',t:'到着が遅れるとき',b:ul(['週末の夕方は渋滞で遅れることがあります。20:05着を前提にした乗り継ぎは、余裕を見ておきます。','東京駅で解散したあとの帰宅ルートは、各自で早めに確認します。'])}
+ ]},
+{id:'d2-6',time:'20:05',tag:'到着',type:'move',title:'東京駅 日本橋口に到着',sub:'ここで解散',
+ btns:[{t:'map',q:'東京駅 日本橋口',l:'マップで開く'}]}
+];
+var STOPS={};S1.concat(S2).forEach(function(s){STOPS[s.id]=s});
+
+var HL1=[
+ {w:'11:46',t:'富士山ビュー特急で河口湖へ',d:'大月から57分。車窓の富士山を探します。'},
+ {w:'11:55',t:'名物のほうとうランチ',d:'野菜たっぷりの味噌仕立てで体を温めます。'},
+ {w:'13:34',t:'音楽と森の美術館で約2時間',d:'自動演奏楽器の展示とコンサートを、湖畔で。'},
+ {w:'18:30',t:'貸別荘でBBQ',d:'そのあとは専用の露天風呂（24時間OK）か、花火。'}
+];
+var HL2=[
+ {w:'〜10:00',t:'チェックアウト',d:'標準は10:00まで。荷物の置き場所を先に決めます。'},
+ {w:'日中',t:'富士急ハイランドで遊ぶ',d:'開園時間は公式カレンダーで確認。乗りたい順番を決めておきます。'},
+ {w:'17:00頃',t:'お土産と軽食',d:'閉園の目安に合わせて、集合前に買い物を済ませます。'},
+ {w:'18:18',t:'高速バスで東京駅へ',d:'20:05に日本橋口へ到着。17:50頃にバス停へ集合します。'}
+];
+
+var TICKETS=[
+ {lab:'行き ① JR特急',date:'11/28 土',name:'かいじ11号',from:['新宿','09:30'],to:['大月','10:35'],dur:'65分',seat:['6号車',['15B','15C','15D','16C','16D']],note:'大月で14分の乗り換え'},
+ {lab:'行き ② 富士山麓電気鉄道',date:'11/28 土',name:'富士山ビュー特急11号',from:['大月','10:49'],to:['河口湖','11:46'],dur:'57分',seat:['2号車',['3A','3B','4A','4B','5B']],resv:'fuji'},
+ {lab:'帰り 富士急バス 高速バス',date:'11/29 日',name:'≪34便≫増便',from:['富士急ハイランド','18:18'],to:['東京駅 日本橋口','20:05'],dur:'1時間47分',seat:['4列シート',[]],resv:'bus',fare:'2,300円 × 5名 ＝ 11,500円'}
+];
+var TT1=[['09:30','新宿 発','かいじ11号'],['10:35','大月 着','14分で乗り換え'],['10:49','大月 発','富士山ビュー特急11号'],['11:46','河口湖 着','ほうとうランチへ'],['13:15','河口湖駅 発','周遊バス レッドライン'],['13:34','音楽と森の美術館 着','約2時間の観光'],['15:49','美術館前 発','周遊バス レッドライン'],['16:08','河口湖駅 着（頃）','次の列車まで約20分'],['16:28','河口湖駅 発','普通列車'],['16:31','富士急ハイランド駅 着','買い出しへ']];
+var TT2=[['日中','富士急ハイランドで遊ぶ','開園・閉園は公式カレンダーで確認'],['17:00','お土産と軽食','頃（閉園の目安）'],['17:50','乗り場に集合','頃（目安）'],['18:18','富士急ハイランド 発','高速バス ≪34便≫'],['20:05','東京駅 日本橋口 着','解散']];
+
+var SPOTS=[
+ {stop:'d1-3',name:'ほうとう不動 河口湖駅前店',area:'河口湖駅前',when:'1日目 11:55–12:55',blurb:'名物のほうとうでお昼ごはん。'},
+ {stop:'d1-5',name:'音楽と森の美術館',area:'河口湖畔',when:'1日目 13:34–15:49',blurb:'展示と庭園を約2時間かけて回ります。'},
+ {stop:'d1-8',name:'綿半スーパーセンター 富士河口湖店',area:'富士急ハイランド駅周辺',when:'1日目 16:40–17:30',blurb:'BBQの食材と飲み物をまとめて購入します。'},
+ {stop:'d1-10',name:'プライベートリゾートパインツリー',area:'富士吉田市松山',when:'1日目 チェックイン〜2日目 10:00',blurb:'ログコテージB。専用の露天風呂付きで、BBQと花火の東屋も敷地内にあります。'},
+ {stop:'d2-2',name:'富士急ハイランド',area:'富士急ハイランド駅周辺',when:'2日目 日中・17:50集合',blurb:'2日目のメイン。夕方まで遊んで、帰りのバスもここから出ます。'}
+];
+var SRC=[
+ ['プライベートリゾートパインツリー（じゃらんnet）','https://www.jalan.net/yad305656/','宿の基本情報。宿番号305656'],
+ ['富士急ハイランド（ウォーカープラス）','https://www.walkerplus.com/spot/ar0419s03740/data.html','営業時間・再入場。2026年4月時点'],
+ ['富士急ハイランド料金（ウォーカープラス）','https://www.walkerplus.com/spot/ar0419s03740/price.html','ワンデイパス料金。2026年4月時点'],
+ ['富士急ハイランド（nap-camp）','https://www.nap-camp.com/mag/spot/103055','営業時間の目安。2026年10月1日更新'],
+ ['ワンデイパスとアフタヌーンパス（ウィラー）','https://travel.willer.co.jp/willer-colle/14119/','パスの違い。2026年10月20日更新'],
+ ['富士急ハイランドバス停（ウィラー）','https://travel.willer.co.jp/willer-colle/14124/','高速バスの停留所名'],
+ ['音楽と森の美術館（やまなし観光ネット）','https://www.yamanashi-kankou.jp/kyoiku/taiken/t_1129.html','営業時間・展示。2022年9月時点'],
+ ['ほうとう不動 河口湖駅前店（たびいろ）','https://tabiiro.jp/gourmet/s/309269-minamitsuru-houtou-fudou_kawaguchikoekimae/','営業時間・場所'],
+ ['綿半スーパーセンター 富士河口湖店（トクバイ）','https://tokubai.co.jp/prefectures/19/loconavi_spots/205431','営業時間']
+];
+var INND={name:'プライベートリゾートパインツリー',addr:'山梨県富士吉田市松山1229',room:'ログコテージB（露天風呂付き客室）',in:'15:00から（標準）',out:'10:00まで（標準）',shuttle:'買い物のあと宿に電話すると迎えに来てもらえる（条件あり）',bbq:'有料。内容は宿に確認',fire:'敷地内に花火ができる東屋あり。11月の可否は宿に確認',onsen:'専用の露天風呂と内風呂。24時間入浴OK'};
+var INN=[['name','宿の名前','text','例：○○ロッジ'],['room','お部屋','text',''],['addr','住所','text',''],['tel','電話番号','tel','じゃらんの掲載ページで確認'],['in','チェックイン','text','18:00（予定）'],['out','チェックアウト','text','時刻を確認'],['shuttle','送迎の連絡先・合流方法','text',''],['bbq','BBQの内容（食材・機材・炭）','text',''],['fire','花火のルール','text',''],['onsen','温泉のルール','text','入浴時間・料金・貸切'],['etc','その他メモ','area','']];
+
+var PACK=[
+ {g:'tk',t:'チケット・お金',items:['特急・バスの予約画面をスクリーンショット','富士急ハイランドのチケット（QR）を購入・保存','ICカード（残高を確認）','現金（小銭を多めに）','スマホ・モバイルバッテリー・充電ケーブル']},
+ {g:'wm',t:'防寒・服装',items:['ダウンなど厚手のアウター','手袋・ニット帽・マフラー','カイロ','歩きやすい靴','折りたたみ傘・レインウェア','酔い止め（絶叫系に乗る人）','ポケットが閉まる服やバッグ（アトラクション用）']},
+ {g:'bq',t:'BBQ・宿',items:['ウェットティッシュ・ティッシュ','ゴミ袋','常備薬・マスク','宿の連絡先をメモ（宿メモタブ）','貸別荘は調理用具・食器あり。お酒と食材は持参']},
+ {g:'on',t:'お風呂・就寝',items:['着替え（バスタオル・シャンプー等は宿にあり）','スキンケア・コンタクト用品','パジャマ・部屋着（宿に浴衣・パジャマは無し）','髭剃りは宿に無し。歯ブラシは宿にあり']},
+ {g:'sv',t:'お土産',items:['桔梗信玄餅などの山梨の和菓子','山梨のワイン・ぶどうジュース','ほうとう（持ち帰り用）','富士山モチーフのお菓子・雑貨','職場・家族用の個包装のお菓子']}
+];
+
+/* =====================================================================
+   描画
+   ===================================================================== */
+var TABS=[['day1','DAY 1','1日目','1日目'],['day2','DAY 2','2日目','2日目'],['route','ROUTE','移動','移動・予約'],['spots','SPOTS','スポット','スポット・宿メモ'],['pack','PACK','持ち物','持ち物・お土産'],['check','CHECK','要確認','要確認']];
+function renderTabs(){$('#tabs').innerHTML=TABS.map(function(t){return '<button class="tab" type="button" role="tab" data-tab="'+t[0]+'" aria-label="'+t[3]+'" aria-selected="false"><span class="en">'+t[1]+'</span><span class="jp">'+t[2]+'</span>'+(t[0]==='check'?'<span class="badge" id="bd-check" hidden></span>':'')+'</button>'}).join('')}
+
+function stopHTML(s,i){
+ var id=s.id,from=s.from||s.time,accs='';
+ (s.acc||[]).forEach(function(a,j){accs+=acc(id+'-a'+j,a.k,a.t,a.b)});
+ if(s.todos)accs+=acc(id+'-t','todo','未確定・確認事項',todoRefs(s.todos));
+ accs+=acc(id+'-m','memo','メモを追記','<textarea class="ta" rows="3" data-bind="memo:'+id+'" placeholder="予定の変更や気づきをここに書く" aria-label="メモ"></textarea>');
+ var to=(s.arr||'').slice(0,5);
+ return '<li class="stop t-'+s.type+(s.tbd?' tbd':'')+'" id="'+id+'" data-from="'+(/^\d\d:\d\d$/.test(from)?from:'')+'" data-to="'+(/^\d\d:\d\d$/.test(to)?to:'')+'">'+
+ '<span class="num" aria-hidden="true">'+(i+1)+'</span><article class="card">'+
+ '<div class="sh"><div class="tm"><span class="t1">'+s.time+(s.sfx?'<small>'+s.sfx+'</small>':'')+'</span>'+(s.arr?'<span class="t2">→ '+s.arr+'</span>':'')+'</div>'+
+ '<div class="tags"><span class="tag">'+s.tag+'</span>'+(s.todos?'<span class="flag" data-todos="'+s.todos.join(',')+'" hidden></span>':'')+'</div></div>'+
+ (s.pre?'<p class="pre">'+s.pre+'</p>':'')+'<h3>'+s.title+'</h3><p class="sub">'+s.sub+'</p>'+
+ (s.btns?'<div class="acts">'+s.btns.map(btn).join('')+'</div>':'')+'<div class="accs">'+accs+'</div></article></li>'}
+
+function dayHTML(c){
+ return '<header class="dayhead"><div class="dn"><span class="d">'+c.d+'</span><span class="m">NOV<br>'+c.w+'</span></div><div><p class="eye">'+c.eye+'</p><h2>'+c.title+'</h2></div></header>'+
+ '<p class="lead" style="margin:-6px 0 20px">'+c.lead+'</p>'+
+ '<section class="hl" aria-label="今日の見どころ"><p class="lbl">TODAY\'S HIGHLIGHTS<small>今日の見どころ</small></p><ul>'+c.hl.map(function(h){return '<li><span class="w">'+h.w+'</span><div><b>'+h.t+'</b><span class="d2">'+h.d+'</span></div></li>'}).join('')+'</ul></section>'+
+ '<ol class="tl">'+c.stops.map(stopHTML).join('')+'</ol>'}
+
+function ticketHTML(t){
+ var rows=[['座席',t.seat[0]+(t.seat[1].length?' '+seats(t.seat[1]):'')]];
+ if(t.resv)rows.push(['予約番号',resvHTML(t.resv)]);
+ if(t.fare)rows.push(['料金',t.fare]);
+ if(t.note)rows.push(['メモ',t.note]);
+ return '<article class="ticket"><div class="tk-top"><div class="tk-lab"><span>'+t.lab+'</span><span>'+t.date+'</span></div><h3>'+t.name+'</h3>'+
+ '<div class="tk-route"><div class="tk-st"><span class="tt">'+t.from[1]+'</span><b>'+t.from[0]+'</b></div><div class="tk-mid">'+t.dur+'</div><div class="tk-st r"><span class="tt">'+t.to[1]+'</span><b>'+t.to[0]+'</b></div></div></div>'+
+ '<div class="tk-cut"></div><div class="tk-bot">'+kv(rows)+'</div></article>'}
+var ttb=function(a){return '<ul class="ttb">'+a.map(function(r){return '<li><span class="w">'+r[0]+'</span><div><b>'+r[1]+'</b>'+(r[2]?'<span>'+r[2]+'</span>':'')+'</div></li>'}).join('')+'</ul>'};
+
+function renderRoute(){
+ $('#p-route').innerHTML='<header class="dayhead"><div class="dn"><span class="d">3</span><span class="m">LEGS</span></div><div><p class="eye">ROUTE &amp; TICKETS</p><h2>移動と予約をまとめて確認</h2></div></header>'+caution()+
+ TICKETS.map(ticketHTML).join('')+
+ '<div class="sec-h"><h2>1日目の時刻表</h2><span class="small">11/28 土</span></div>'+ttb(TT1)+
+ '<div class="sec-h"><h2>2日目の時刻表</h2><span class="small">11/29 日</span></div>'+ttb(TT2)+
+ '<div class="sec-h"><h2>費用メモ</h2></div>'+
+ '<div class="ticket"><div class="tk-bot">'+kv([['高速バス','2,300円 × 5名 ＝ 11,500円'],['パス代','富士急ハイランドのワンデイパス（18〜64歳）6,000〜7,900円 × 5名 ＝ 約3.0万〜3.95万円。日によって変動します。'],['その他','特急・普通列車・周遊バスの運賃は、確認できたら下のメモに書き足します。']])+
+ '<div class="field" style="margin-top:8px"><textarea class="ta" rows="3" data-bind="memo:cost" placeholder="運賃・立替・割り勘のメモ" aria-label="費用メモ"></textarea></div></div></div>'}
+
+function spotCard(sp){var s=STOPS[sp.stop];
+ return '<article class="card spot"><p class="eye2">'+sp.area+' ・ '+sp.when+'</p><h3>'+sp.name+'</h3><p class="sub">'+sp.blurb+'</p>'+
+ '<div class="acts">'+(s.btns||[]).map(btn).join('')+'</div><div class="accs">'+(s.acc||[]).filter(function(a){return a.k!=='res'}).map(function(a,j){return acc('sp-'+s.id+'-'+j,a.k,a.t,a.b)}).join('')+'</div></article>'}
+function renderSpots(){
+ var f=INN.map(function(r){var id='inn-'+r[0],c=r[2]==='area'?'<textarea class="ta" id="'+id+'" rows="3" data-bind="inn:'+r[0]+'" placeholder="'+r[3]+'"></textarea>':'<input class="inp" id="'+id+'" type="'+(r[2]==='tel'?'tel':'text')+'" data-bind="inn:'+r[0]+'" placeholder="'+esc(r[3])+'" autocomplete="off">';return '<div class="field"><label for="'+id+'">'+r[1]+'</label>'+c+'</div>'}).join('');
+ $('#p-spots').innerHTML='<header class="dayhead"><div class="dn"><span class="d">5</span><span class="m">PLACES</span></div><div><p class="eye">SPOTS &amp; STAY</p><h2>立ち寄る場所と宿のメモ</h2></div></header>'+
+ SPOTS.map(spotCard).join('')+
+ '<div class="sec-h"><h2>宿・BBQメモ</h2><span class="small">決まったら書き込む</span></div><section class="inn" aria-label="宿とBBQのメモ">'+f+
+ '<div class="acts" style="margin-top:0"><a class="btn" href="#" target="_blank" rel="noopener" data-dyn="inn:name" aria-disabled="true">'+ic('pin')+'<span>宿をマップで開く</span></a></div></section>'+'<div class="sec-h"><h2>調べた情報の出典</h2></div><ul class="pl small">'+SRC.map(function(r){return '<li><a href="'+r[1]+'" target="_blank" rel="noopener">'+r[0]+'</a>　'+r[2]+'</li>'}).join('')+'</ul><p class="small">営業時間・料金は変わることがあります。出発前に各公式サイトで確認してください。</p>'}
+
+function pgHTML(g){
+ var items=g.items.map(function(t,i){return {id:g.g+'-'+i,t:t}}).concat((S.xi[g.g]||[]).map(function(x){return {id:x.id,t:x.t,c:1}}));
+ return '<section class="pg" data-g="'+g.g+'"><div class="sec-h"><h2>'+g.t+'</h2><span class="small cnt"></span></div><div class="prog"><i></i></div><div>'+
+ items.map(function(it){return '<label class="chk"><input type="checkbox" data-chk="'+it.id+'"><span class="box">'+ic('check')+'</span><span class="tx">'+esc(it.t)+'</span>'+(it.c?'<button class="x" type="button" data-act="xi-del" data-g="'+g.g+'" data-id="'+it.id+'" aria-label="削除">'+ic('x')+'</button>':'')+'</label>'}).join('')+
+ '</div><div class="addrow"><input class="inp" data-add="'+g.g+'" placeholder="項目を追加" aria-label="'+g.t+'に項目を追加" autocomplete="off"><button class="btn ghost" type="button" data-act="xi-add" data-g="'+g.g+'">'+ic('plus')+'<span>追加</span></button></div></section>'}
+function renderPack(){
+ $('#pack-list').innerHTML=PACK.map(pgHTML).join('');refreshPack()}
+function initPack(){
+ $('#p-pack').innerHTML='<header class="dayhead"><div class="dn"><span class="d" id="pk-left">0</span><span class="m">LEFT</span></div><div><p class="eye">PACKING LIST</p><h2>持ち物とお土産</h2></div></header>'+
+ '<div class="prog" style="margin:-4px 0 18px"><i id="pk-prog"></i></div>'+
+ '<div class="note"><b>気温の目安</b>　11月末の河口湖は、日中が10℃前後、朝晩は0℃近くまで下がる日もあります。BBQは屋外なので、重ね着とカイロが頼りになります。</div>'+
+ '<div id="pack-list"></div>'+
+ '<div class="note" style="margin-top:14px"><b>お土産のタイミング</b>　2日目の自由時間に買うと、荷物を持ち歩く時間が短くなります。バスは18:18発なので、17:50の集合前に買い終えます。</div>'+
+ '<div class="acts"><button class="btn ghost" type="button" data-act="pack-reset">チェックを全部外す</button></div>';
+ renderPack()}
+
+function todoHTML(t){
+ return '<article class="td" data-id="'+t.id+'" data-s="open"><div class="tdh"><h3>'+esc(t.title)+'</h3><span class="chip open">未確認</span></div>'+
+ (t.why?'<p class="small">'+esc(t.why)+'</p>':'')+(t.where?'<p class="small">関連：'+esc(t.where)+'</p>':'')+
+ '<div class="seg" role="group" aria-label="状態">'+[['open','未確認'],['wip','確認中'],['done','確認済み']].map(function(p){return '<button type="button" data-seg="'+p[0]+'" aria-pressed="false">'+p[1]+'</button>'}).join('')+'</div>'+
+ '<textarea class="ta" rows="2" data-bind="todo-note:'+t.id+'" placeholder="'+esc(t.ph||'確認できた内容をここに書く')+'" aria-label="'+esc(t.title)+'のメモ"></textarea>'+
+ (t.custom?'<div class="acts" style="margin-bottom:8px"><button class="mini" type="button" data-act="xt-del" data-id="'+t.id+'">'+ic('x')+'<span>この項目を削除</span></button></div>':'')+'</article>'}
+var allTodos=function(){return TODOS.concat((S.xt||[]).map(function(x){return {id:x.id,title:x.t,custom:1}}))};
+var tstate=function(id){if(S.todo[id]&&S.todo[id].s)return S.todo[id].s;var t=allTodos().filter(function(x){return x.id===id})[0];return (t&&t.def)||'open'};
+function renderCheck(){
+ var box=$('#todo-list');box.innerHTML=allTodos().map(todoHTML).join('');applyBinds(box);refreshTodo()}
+function initCheck(){
+ $('#p-check').innerHTML='<header class="dayhead"><div class="dn"><span class="d" id="open-n">0</span><span class="m">OPEN<br>ITEMS</span></div><div><p class="eye">TO CHECK</p><h2>決まっていないこと</h2></div></header>'+
+ '<p class="lead" style="margin:-6px 0 14px">確認できたら状態を切り替えて、内容をメモに残します。1日目・2日目の各カードにも、同じ状態が表示されます。</p>'+
+ '<div class="prog" style="margin-bottom:18px"><i id="td-prog"></i></div><div id="todo-list"></div>'+
+ '<div class="sec-h"><h2>項目を追加</h2></div><div class="addrow" style="border:0;padding:0"><input class="inp" id="xt-in" placeholder="例：レンタサイクルは使う？" aria-label="確認したいことを追加" autocomplete="off"><button class="btn" type="button" data-act="xt-add">'+ic('plus')+'<span>追加</span></button></div>';
+ renderCheck()}
+
+/* ---------- 状態の反映 ---------- */
+function applyBinds(root){$$('[data-bind]',root).forEach(function(el){var k=el.dataset.bind,v=S.bind[k];if(v==null&&k.indexOf('inn:')===0)v=INND[k.slice(4)];if(v!=null)el.value=v})}
+var inv=function(k){var v=S.bind['inn:'+k];return v==null?(INND[k]||''):v};
+function refreshTodo(){
+ var L={open:'未確認',wip:'確認中',done:'確認済み'},all=allTodos(),open=all.filter(function(t){return tstate(t.id)!=='done'}).length;
+ $$('.td').forEach(function(c){var s=tstate(c.dataset.id);c.dataset.s=s;var ch=$('.chip',c);ch.className='chip '+s;ch.textContent=L[s];$$('[data-seg]',c).forEach(function(b){b.setAttribute('aria-pressed',b.dataset.seg===s)})});
+ $$('li[data-ref]').forEach(function(li){var s=tstate(li.dataset.ref),ch=$('.chip',li);ch.className='chip '+s;ch.textContent=L[s]});
+ $$('.flag').forEach(function(f){var n=f.dataset.todos.split(',').filter(function(id){return tstate(id)!=='done'}).length;f.hidden=!n;f.textContent='要確認 '+n});
+ var b=$('#bd-check');b.hidden=!open;b.textContent=open;
+ $('#open-n').textContent=open;$('#td-prog').style.width=(all.length?(all.length-open)/all.length*100:0)+'%'}
+function refreshPack(){
+ var tot=0,done=0;
+ $$('.pg').forEach(function(g){var cs=$$('[data-chk]',g),d=0;cs.forEach(function(c){c.checked=!!S.chk[c.dataset.chk];if(c.checked)d++});tot+=cs.length;done+=d;$('.cnt',g).textContent=d+' / '+cs.length;$('.prog i',g).style.width=(cs.length?d/cs.length*100:0)+'%'});
+ $('#pk-left').textContent=tot-done;$('#pk-prog').style.width=(tot?done/tot*100:0)+'%'}
+function refreshResv(){
+ $$('.resv').forEach(function(r){var k=r.dataset.resv,v=S.resv[k],m=$('.mask',r),eye=$('[data-act="resv-eye"]',r),cp=$('[data-act="resv-copy"]',r);
+  m.textContent=v?(REV[k]?v:maskLast(v)):RESV[k];eye.hidden=!v;cp.hidden=!v;$('span',eye).textContent=REV[k]?'隠す':'表示'})}
+function updateDyn(){
+ var nm=inv('name').trim(),ad=inv('addr').trim();
+ $$('a[data-dyn]').forEach(function(a){if(nm){a.href=gmap((nm+' '+ad).trim());a.setAttribute('aria-disabled','false')}else{a.href='#';a.setAttribute('aria-disabled','true')}})}
+
+/* ---------- 今日の位置・ステータス ---------- */
+function jst(){
+ try{var f=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}),p={};f.formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});return {date:p.year+'-'+p.month+'-'+p.day,min:(+p.hour)*60+(+p.minute)}}
+ catch(e){var d=new Date(),z=function(n){return ('0'+n).slice(-2)};return {date:d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate()),min:d.getHours()*60+d.getMinutes()}}}
+var toMin=function(s){return (+s.slice(0,2))*60+(+s.slice(3,5))};
+function markNow(){
+ var n=jst();$$('.stop').forEach(function(s){s.classList.remove('is-now','is-next')});
+ var day=n.date==='2026-11-28'?'d1':n.date==='2026-11-29'?'d2':null,now=null,next=null;
+ if(day){$$('.stop[id^="'+day+'-"]').forEach(function(s){if(!s.dataset.from)return;var f=toMin(s.dataset.from),t=s.dataset.to?toMin(s.dataset.to):f;if(n.min>=f&&n.min<t)now=s;else if(f>n.min&&!next)next=s});
+  if(now)now.classList.add('is-now');else if(next)next.classList.add('is-next')}
+ var p=n.date.split('-').map(Number),diff=Math.round((Date.UTC(2026,10,28)-Date.UTC(p[0],p[1]-1,p[2]))/864e5),t;
+ if(diff>1)t='出発まであと'+diff+'日';else if(diff===1)t='明日 11/28 出発';
+ else if(diff===0||diff===-1){var cur=now||next;t=(diff===0?'旅行1日目':'旅行2日目')+(cur?' ・ '+(now?'いま':'次')+'は '+$('.t1',cur).textContent.trim()+' '+$('h3',cur).textContent:'')}
+ else t='おつかれさまでした';
+ $('#status').textContent=t}
+
+/* ---------- タブ ---------- */
+function show(id){
+ if(!TABS.some(function(t){return t[0]===id}))id='day1';
+ $$('.panel').forEach(function(p){p.hidden=p.dataset.panel!==id});
+ $$('.tab').forEach(function(b){var on=b.dataset.tab===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
+ var top=$('.main').offsetTop;if(window.scrollY>top)window.scrollTo(0,top)}
+
+/* ---------- 操作 ---------- */
+function copy(t,b){
+ var s=$('span',b),o=s.textContent,ok=function(m){s.textContent=m;setTimeout(function(){s.textContent=o},1600)};
+ try{navigator.clipboard.writeText(t).then(function(){ok('コピーしました')},function(){ok('コピーできません')})}catch(e){ok('コピーできません')}}
+var armT;
+function act(el,e){
+ var a=el.dataset.act,r;
+ if(a==='resv-edit'){r=el.closest('.resv');var pn=$('.resv-edit',r);pn.hidden=!pn.hidden;if(!pn.hidden)$('input',pn).focus()}
+ else if(a==='resv-save'){r=el.closest('.resv');var i=$('input',r),v=i.value.replace(/\s/g,'');if(v)S.resv[r.dataset.resv]=v;else delete S.resv[r.dataset.resv];i.value='';$('.resv-edit',r).hidden=true;REV[r.dataset.resv]=false;save();refreshResv()}
+ else if(a==='resv-eye'){var k=el.closest('.resv').dataset.resv;REV[k]=!REV[k];refreshResv()}
+ else if(a==='resv-copy'){copy(S.resv[el.closest('.resv').dataset.resv],el)}
+ else if(a==='xi-add'){var g=el.dataset.g,inp=$('[data-add="'+g+'"]'),t=inp.value.trim();if(!t)return;(S.xi[g]=S.xi[g]||[]).push({id:g+'-x'+Date.now().toString(36),t:t});save();renderPack();$('[data-add="'+g+'"]').focus()}
+ else if(a==='xi-del'){e.preventDefault();var gg=el.dataset.g;S.xi[gg]=(S.xi[gg]||[]).filter(function(x){return x.id!==el.dataset.id});delete S.chk[el.dataset.id];save();renderPack()}
+ else if(a==='xt-add'){var ti=$('#xt-in'),tv=ti.value.trim();if(!tv)return;S.xt.push({id:'x'+Date.now().toString(36),t:tv});save();renderCheck();$('#xt-in').value='';$('#xt-in').focus()}
+ else if(a==='xt-del'){S.xt=S.xt.filter(function(x){return x.id!==el.dataset.id});delete S.todo[el.dataset.id];delete S.bind['todo-note:'+el.dataset.id];save();renderCheck()}
+ else if(a==='pack-reset'){
+  if(el.dataset.armed){S.chk={};save();refreshPack();el.dataset.armed='';el.textContent='チェックを全部外す'}
+  else{el.dataset.armed='1';el.textContent='もう一度押すと全部外します';clearTimeout(armT);armT=setTimeout(function(){el.dataset.armed='';el.textContent='チェックを全部外す'},4000)}}
+}
+document.addEventListener('click',function(e){
+ var h=e.target.closest('.acc-h');
+ if(h){var a=h.parentElement,o=!a.classList.contains('open');a.classList.toggle('open',o);h.setAttribute('aria-expanded',o);$('.ht',h).textContent=o?'閉じる':'タップで開く';return}
+ var tb=e.target.closest('.tab');
+ if(tb){if(location.hash==='#'+tb.dataset.tab)show(tb.dataset.tab);else location.hash=tb.dataset.tab;return}
+ var sg=e.target.closest('[data-seg]');
+ if(sg){var id=sg.closest('.td').dataset.id;(S.todo[id]=S.todo[id]||{}).s=sg.dataset.seg;save();refreshTodo();return}
+ var ac=e.target.closest('[data-act]');
+ if(ac){act(ac,e);return}
+ var dy=e.target.closest('a[data-dyn]');
+ if(dy&&dy.getAttribute('aria-disabled')==='true'){e.preventDefault();location.hash='spots';setTimeout(function(){var f=$('[data-bind="inn:name"]');if(f)f.focus()},150)}
+});
+document.addEventListener('change',function(e){var c=e.target.closest('[data-chk]');if(c){S.chk[c.dataset.chk]=c.checked;save();refreshPack()}});
+document.addEventListener('input',function(e){var b=e.target.closest('[data-bind]');if(b){S.bind[b.dataset.bind]=b.value;save();if(b.dataset.bind.indexOf('inn:')===0)updateDyn()}});
+document.addEventListener('keydown',function(e){
+ if(e.key!=='Enter')return;var t=e.target;
+ if(t.matches('[data-add]')){var b=$('[data-act="xi-add"][data-g="'+t.dataset.add+'"]');if(b)act(b,e)}
+ else if(t.id==='xt-in'){act($('[data-act="xt-add"]'),e)}
+ else if(t.closest('.resv-edit')){act($('[data-act="resv-save"]',t.closest('.resv')),e)}
+});
+window.addEventListener('hashchange',function(){show(location.hash.slice(1))});
+
+/* ---------- 起動 ---------- */
+renderTabs();
+$('#p-day1').innerHTML=dayHTML({d:'28',w:'SAT',eye:'DAY 1 ・ 11/28',title:'列車とバスで河口湖へ',lead:'乗り換えが続く日です。上から順に追えば、現地で迷いません。',hl:HL1,stops:S1});
+$('#p-day2').innerHTML=dayHTML({d:'29',w:'SUN',eye:'DAY 2 ・ 11/29',title:'富士急ハイランドで遊んで、夕方のバスで東京へ',lead:'固定の時刻は18:18発の高速バスだけです。開園・閉園の時刻は公式カレンダーで確認して、遊ぶ順番を決めます。',hl:HL2,stops:S2});
+renderRoute();renderSpots();initPack();initCheck();
+applyBinds(document);refreshResv();refreshTodo();refreshPack();updateDyn();markNow();
+setInterval(markNow,60000);
+var hs=location.hash.slice(1),n0=jst();
+show(TABS.some(function(t){return t[0]===hs})?hs:(n0.date==='2026-11-29'?'day2':'day1'));
+})();
+</script>
+
+</body>
+</html>
